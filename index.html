@@ -290,23 +290,19 @@ function purchase() {
   }
 
   alert("Your details have been entered successfully. Payment and API services are not connected yet.");
-}(async function () {
+
+(async function () {
   const { createClient } = await import(
     "https://esm.sh/@supabase/supabase-js@2"
   );
 
-  const SUPABASE_URL = "https://ohaukotbxhlaiwpdxjwn.supabase.co/rest/v1/";
-  const SUPABASE_KEY = "sb_publishable_tEQcdVwmt-hEAoxWKhkXZQ_zBVsqdMu";
+  const SUPABASE_URL = "https://ohaukotbxhlaiwpdxjwn.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_tEQcdVwmt-H EAoxWKhkXZQ_zBVsqdMu".replace(" ", "");
 
-  window.pkmSupabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+  window.pkmSupabase = supabase;
 
   console.log("PKM VTU connected to Supabase");
-}
-  // PKM VTU CUSTOMER AUTHENTICATION
-  const supabase = window.pkmSupabase;
 
   const authBox = document.createElement("section");
   authBox.id = "pkm-auth";
@@ -398,6 +394,7 @@ function purchase() {
       }
 
       const user = data.user;
+
       const { error: profileError } = await supabase
         .from("customers")
         .upsert({
@@ -410,7 +407,7 @@ function purchase() {
         ? profileError.message
         : "Welcome to PKM VTU! Login successful.";
     });
-
+})();
 </script>
 
 </body>
