@@ -304,7 +304,113 @@ function purchase() {
   );
 
   console.log("PKM VTU connected to Supabase");
-})();
+}
+  // PKM VTU CUSTOMER AUTHENTICATION
+  const supabase = window.pkmSupabase;
+
+  const authBox = document.createElement("section");
+  authBox.id = "pkm-auth";
+  authBox.style.cssText =
+    "max-width:420px;margin:25px auto;padding:20px;background:#fff;border-radius:12px;color:#222;";
+
+  authBox.innerHTML = `
+    <h2>PKM VTU Account</h2>
+    <h3>Customer Registration</h3>
+
+    <input id="pkm-name" placeholder="Full Name"
+      style="width:100%;padding:12px;margin:6px 0">
+
+    <input id="pkm-phone" placeholder="Phone Number"
+      type="tel" style="width:100%;padding:12px;margin:6px 0">
+
+    <input id="pkm-email" placeholder="Email Address"
+      type="email" style="width:100%;padding:12px;margin:6px 0">
+
+    <input id="pkm-password" placeholder="Password"
+      type="password" style="width:100%;padding:12px;margin:6px 0">
+
+    <button id="pkm-register"
+      style="width:100%;padding:12px;margin:8px 0">
+      Create Account
+    </button>
+
+    <hr>
+    <h3>Customer Login</h3>
+
+    <button id="pkm-login"
+      style="width:100%;padding:12px">
+      Login
+    </button>
+
+    <p id="pkm-message"></p>
+  `;
+
+  document.body.appendChild(authBox);
+
+  const msg = document.getElementById("pkm-message");
+
+  document.getElementById("pkm-register")
+    .addEventListener("click", async () => {
+      const name = document.getElementById("pkm-name").value.trim();
+      const phone = document.getElementById("pkm-phone").value.trim();
+      const email = document.getElementById("pkm-email").value.trim();
+      const password = document.getElementById("pkm-password").value;
+
+      if (!name || !phone || !email || !password) {
+        msg.textContent = "Please fill all fields.";
+        return;
+      }
+
+      if (password.length < 8) {
+        msg.textContent = "Password must be at least 8 characters.";
+        return;
+      }
+
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: name,
+            phone: phone
+          }
+        }
+      });
+
+      msg.textContent = error
+        ? error.message
+        : "Registration successful. Check your email to confirm your account.";
+    });
+
+  document.getElementById("pkm-login")
+    .addEventListener("click", async () => {
+      const email = document.getElementById("pkm-email").value.trim();
+      const password = document.getElementById("pkm-password").value;
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        msg.textContent = error.message;
+        return;
+      }
+
+      const user = data.user;
+      const { error: profileError } = await supabase
+        .from("customers")
+        .upsert({
+          id: user.id,
+          full_name: user.user_metadata.full_name,
+          phone: user.user_metadata.phone
+        }, { onConflict: "id" });
+
+      msg.textContent = profileError
+        ? profileError.message
+        : "Welcome to PKM VTU! Login successful.";
+    });
+
 </script>
 
 </body>
