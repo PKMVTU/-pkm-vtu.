@@ -290,7 +290,21 @@ function purchase() {
   }
 
   alert("Your details have been entered successfully. Payment and API services are not connected yet.");
-}
+}(async function () {
+  const { createClient } = await import(
+    "https://esm.sh/@supabase/supabase-js@2"
+  );
+
+  const SUPABASE_URL = "https://ohaukotbxhlaiwpdxjwn.supabase.co/rest/v1/";
+  const SUPABASE_KEY = "sb_publishable_tEQcdVwmt-hEAoxWKhkXZQ_zBVsqdMu";
+
+  window.pkmSupabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  console.log("PKM VTU connected to Supabase");
+})();
 </script>
 
 </body>
