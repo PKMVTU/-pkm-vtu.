@@ -7,184 +7,36 @@
 <title>PKM VTU</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f2f5fa;
-  color: #102d50;
-}
-
-header {
-  background: #102d50;
-  color: white;
-  padding: 22px 18px;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-}
-
-header p {
-  margin-top: 7px;
-  color: #c9d9ee;
-  font-size: 13px;
-}
-
-.container {
-  padding: 18px;
-  max-width: 600px;
-  margin: auto;
-}
-
-.welcome {
-  margin: 10px 0 20px;
-}
-
-.welcome h2 {
-  font-size: 22px;
-}
-
-.welcome p {
-  color: #66758a;
-  margin-top: 7px;
-}
-
-.balance {
-  background: #102d50;
-  color: white;
-  padding: 22px;
-  border-radius: 14px;
-  margin-bottom: 25px;
-}
-
-.balance p {
-  color: #c9d9ee;
-  font-size: 14px;
-}
-
-.balance h1 {
-  margin-top: 12px;
-  font-size: 30px;
-}
-
-.section-title {
-  margin-bottom: 15px;
-  font-size: 18px;
-}
-
-.services {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
-  margin-bottom: 28px;
-}
-
-.service {
-  background: white;
-  padding: 20px 12px;
-  border-radius: 12px;
-  text-align: center;
-  border: 1px solid #e3e9f1;
-  cursor: pointer;
-}
-
-.service .emoji {
-  font-size: 30px;
-}
-
-.service h3 {
-  font-size: 15px;
-  margin-top: 10px;
-}
-
-.service p {
-  color: #78869a;
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-.service:active {
-  background: #e5efff;
-}
-
-.form-box {
-  background: white;
-  padding: 20px;
-  border-radius: 14px;
-  margin-bottom: 25px;
-}
-
-.form-box h3 {
-  margin-bottom: 18px;
-}
-
-label {
-  display: block;
-  font-size: 14px;
-  margin: 13px 0 7px;
-}
-
-input, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d5deea;
-  border-radius: 8px;
-  font-size: 15px;
-  background: white;
-}
-
-button {
-  width: 100%;
-  padding: 15px;
-  background: #102d50;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: 20px;
-  cursor: pointer;
-}
-
-button:active {
-  background: #244d78;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #78869a;
-  font-size: 12px;
-}
-
-#pkm-auth {
-  max-width: 420px;
-  margin: 25px auto;
-  padding: 20px;
-  background: white;
-  border-radius: 12px;
-  color: #222;
-}
-
-#pkm-auth input {
-  margin: 6px 0;
-}
-
-#pkm-auth h2,
-#pkm-auth h3 {
-  margin-bottom: 12px;
-}
-
-#pkm-message {
-  margin-top: 15px;
-  overflow-wrap: anywhere;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f2f5fa;color:#102d50}
+header{background:#102d50;color:white;padding:22px 18px}
+.logo{font-size:25px;font-weight:bold}
+header p{margin-top:7px;color:#c9d9ee;font-size:13px}
+.container{padding:18px;max-width:600px;margin:auto}
+.welcome{margin:10px 0 20px}
+.welcome h2{font-size:22px}
+.welcome p{color:#66758a;margin-top:7px}
+.balance{background:#102d50;color:white;padding:22px;border-radius:14px;margin-bottom:25px}
+.balance p{color:#c9d9ee;font-size:14px}
+.balance h1{margin-top:12px;font-size:30px}
+.section-title{margin-bottom:15px;font-size:18px}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:28px}
+.service{background:white;padding:20px 12px;border-radius:12px;text-align:center;border:1px solid #e3e9f1;cursor:pointer}
+.emoji{font-size:30px}
+.service h3{font-size:15px;margin-top:10px}
+.service p{color:#78869a;font-size:12px;margin-top:5px}
+.form-box,#pkm-auth{background:white;padding:20px;border-radius:14px;margin-bottom:25px}
+.form-box h3,#pkm-auth h2,#pkm-auth h3{margin-bottom:15px}
+label{display:block;font-size:14px;margin:13px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #d5deea;border-radius:8px;font-size:15px;background:white;margin-bottom:8px}
+button{width:100%;padding:15px;background:#102d50;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+button:disabled{opacity:.6}
+.secondary{background:#64748b}
+#pkm-message{margin-top:15px;overflow-wrap:anywhere;font-size:14px}
+#dashboard{display:none}
+#auth-area{max-width:420px;margin:25px auto}
+.auth-note{font-size:13px;color:#64748b;margin-top:10px}
+footer{text-align:center;padding:25px;color:#78869a;font-size:12px}
 </style>
 </head>
 
@@ -197,8 +49,33 @@ footer {
 
 <div class="container">
 
+<section id="auth-area">
+  <div class="form-box">
+    <h2>PKM VTU Account</h2>
+
+    <h3>Customer Registration</h3>
+    <input id="pkm-name" placeholder="Full Name">
+    <input id="pkm-phone" placeholder="Phone Number" type="tel">
+    <input id="pkm-email" placeholder="Email Address" type="email">
+    <input id="pkm-password" placeholder="Password (minimum 8 characters)" type="password">
+    <button id="pkm-register">Create Account</button>
+
+    <hr style="margin:22px 0">
+
+    <h3>Customer Login</h3>
+    <input id="login-email" placeholder="Email Address" type="email">
+    <input id="login-password" placeholder="Password" type="password">
+    <button id="pkm-login">Login</button>
+
+    <p id="pkm-message"></p>
+    <p class="auth-note">Registration may require email confirmation before login.</p>
+  </div>
+</section>
+
+<section id="dashboard">
+
   <div class="welcome">
-    <h2>Welcome to PKM-VTU</h2>
+    <h2>Welcome, <span id="customer-name">Customer</span></h2>
     <p>Your trusted platform for digital services.</p>
   </div>
 
@@ -210,7 +87,6 @@ footer {
   <h3 class="section-title">Our Services</h3>
 
   <div class="services">
-
     <div class="service" onclick="choose('Airtime')">
       <div class="emoji">📱</div>
       <h3>Airtime</h3>
@@ -246,7 +122,6 @@ footer {
       <h3>More Services</h3>
       <p>Explore services</p>
     </div>
-
   </div>
 
   <div class="form-box">
@@ -272,77 +147,46 @@ footer {
     </select>
 
     <label>Phone Number</label>
-    <input type="tel" id="phone" placeholder="Enter phone number">
+    <input type="tel" id="purchase-phone" placeholder="Enter phone number">
 
     <label>Amount (₦)</label>
     <input type="number" id="amount" placeholder="Enter amount">
 
     <button onclick="purchase()">Continue</button>
+    <p class="auth-note">Purchases are not connected to a VTU provider yet.</p>
   </div>
 
-</div>
+  <button id="pkm-logout" class="secondary">Logout</button>
+  <p id="dashboard-message"></p>
 
-<section id="pkm-auth">
-  <h2>PKM VTU Account</h2>
-  <h3>Customer Registration</h3>
-
-  <input id="pkm-name" placeholder="Full Name">
-
-  <input id="pkm-phone" placeholder="Phone Number" type="tel">
-
-  <input id="pkm-email" placeholder="Email Address" type="email">
-
-  <input id="pkm-password" placeholder="Password" type="password">
-
-  <button id="pkm-register">Create Account</button>
-
-  <hr style="margin:20px 0">
-
-  <h3>Customer Login</h3>
-
-  <button id="pkm-login">Login</button>
-
-  <p id="pkm-message"></p>
 </section>
+
+</div>
 
 <footer>
   © 2026 PKM-VTU. All Rights Reserved.
 </footer>
 
 <script>
-function choose(name) {
+function choose(name){
   document.getElementById("service").value =
     name === "More Services" ? "" : name;
-
   document.querySelector(".form-box").scrollIntoView({
-    behavior: "smooth"
+    behavior:"smooth"
   });
 }
 
-function purchase() {
-  const service = document.getElementById("service").value;
-  const network = document.getElementById("network").value;
-  const phone = document.getElementById("phone").value;
-  const amount = document.getElementById("amount").value;
-
-  if (!service || !network || !phone || !amount) {
-    alert("Please fill in all fields.");
-    return;
-  }
-
-  if (!/^\d{11}$/.test(phone)) {
-    alert("Enter a valid 11-digit phone number.");
-    return;
-  }
-
-  alert("Your details have been entered successfully. Payment and API services are not connected yet.");
+function purchase(){
+  alert("Payment and VTU services are not connected yet.");
 }
 
-(async function () {
-  const msg = document.getElementById("pkm-message");
+(async function(){
 
-  try {
-    const { createClient } = await import(
+  const msg = document.getElementById("pkm-message");
+  const dashboardMessage = document.getElementById("dashboard-message");
+
+  try{
+    const {createClient} = await import(
       "https://esm.sh/@supabase/supabase-js@2"
     );
 
@@ -350,7 +194,7 @@ function purchase() {
       "https://ohaukotbxhlaiwpdxjwn.supabase.co";
 
     const SUPABASE_KEY =
-      "sb_publishable_tEQcdVwmt-hEAoxWKhkXZQ_zBVsqdMu".replace(" ", "");
+      "sb_publishable_tEQcdVwmt-hEAoxWKhkXZQ_zBVsqdMu";
 
     const supabase = createClient(
       SUPABASE_URL,
@@ -359,39 +203,92 @@ function purchase() {
 
     window.pkmSupabase = supabase;
 
-    console.log("PKM VTU connected to Supabase");
+    const authArea = document.getElementById("auth-area");
+    const dashboard = document.getElementById("dashboard");
+
+    async function showDashboard(user){
+
+      authArea.style.display = "none";
+      dashboard.style.display = "block";
+
+      const name = user.user_metadata?.full_name || "Customer";
+      document.getElementById("customer-name").textContent = name;
+
+      dashboardMessage.textContent = "Loading wallet...";
+
+      const {error:profileError} = await supabase
+        .from("customers")
+        .upsert({
+          id:user.id,
+          full_name:name,
+          phone:user.user_metadata?.phone || ""
+        },{onConflict:"id"});
+
+      if(profileError){
+        dashboardMessage.textContent =
+          "Customer details error: " + profileError.message;
+        return;
+      }
+
+      const {data:wallet,error:walletError} = await supabase
+        .from("wallets")
+        .select("balance")
+        .eq("customer_id",user.id)
+        .maybeSingle();
+
+      if(walletError){
+        dashboardMessage.textContent =
+          "Wallet loading error: " + walletError.message;
+        return;
+      }
+
+      if(wallet){
+        document.getElementById("wallet-balance").textContent =
+          "₦" + Number(wallet.balance).toLocaleString("en-NG",{
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+          });
+
+        dashboardMessage.textContent = "";
+      }else{
+        document.getElementById("wallet-balance").textContent = "₦0.00";
+        dashboardMessage.textContent =
+          "Wallet not found. Please contact support.";
+      }
+    }
 
     document.getElementById("pkm-register")
-      .addEventListener("click", async function () {
+      .addEventListener("click",async function(){
+
         const name = document.getElementById("pkm-name").value.trim();
         const phone = document.getElementById("pkm-phone").value.trim();
         const email = document.getElementById("pkm-email").value.trim();
         const password = document.getElementById("pkm-password").value;
 
-        if (!name || !phone || !email || !password) {
+        if(!name || !phone || !email || !password){
           msg.textContent = "Please fill all fields.";
           return;
         }
 
-        if (!/^\d{11}$/.test(phone)) {
+        if(!/^\d{11}$/.test(phone)){
           msg.textContent = "Enter a valid 11-digit phone number.";
           return;
         }
 
-        if (password.length < 8) {
+        if(password.length < 8){
           msg.textContent = "Password must be at least 8 characters.";
           return;
         }
 
-        msg.textContent = "Creating your account...";
+        msg.textContent = "Creating account...";
 
-        const { error } = await supabase.auth.signUp({
-          email: email,
-          password: password,
-          options: {
-            data: {
-              full_name: name,
-              phone: phone
+        const {error} = await supabase.auth.signUp({
+          email,
+          password,
+          options:{
+            data:{
+              full_name:name,
+              phone:phone
             }
           }
         });
@@ -402,64 +299,65 @@ function purchase() {
       });
 
     document.getElementById("pkm-login")
-      .addEventListener("click", async function () {
-        const email = document.getElementById("pkm-email").value.trim();
-        const password = document.getElementById("pkm-password").value;
+      .addEventListener("click",async function(){
 
-        if (!email || !password) {
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+
+        if(!email || !password){
           msg.textContent = "Enter your email and password.";
           return;
         }
 
         msg.textContent = "Logging in...";
 
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: email,
-          password: password
+        const {data,error} = await supabase.auth.signInWithPassword({
+          email,
+          password
         });
 
-        if (error) {
+        if(error){
           msg.textContent = error.message;
           return;
         }
 
-        const user = data.user;
-
-        const { error: profileError } = await supabase
-          .from("customers")
-          .upsert({
-            id: user.id,
-            full_name: user.user_metadata.full_name,
-            phone: user.user_metadata.phone
-          }, { onConflict: "id" });
-if (profileError) {
-  msg.textContent = "Login succeeded, but saving customer details failed: " + profileError.message;
-  return;
-}
-
-msg.textContent = "Welcome to PKM VTU! Login successful.";
-
-const { data: wallet, error: walletError } = await supabase
-  .from("wallets")
-  .select("balance")
-  .eq("customer_id", user.id)
-  .maybeSingle();
-
-if (walletError) {
-  msg.textContent = "Wallet loading error: " + walletError.message;
-} else if (wallet) {
-  document.getElementById("wallet-balance").textContent =
-    "₦" + Number(wallet.balance).toLocaleString("en-NG", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
-}
+        msg.textContent = "Login successful.";
+        await showDashboard(data.user);
       });
 
-  } catch (error) {
-    console.error("PKM VTU setup error:", error);
+    document.getElementById("pkm-logout")
+      .addEventListener("click",async function(){
+
+        const {error} = await supabase.auth.signOut();
+
+        if(error){
+          dashboardMessage.textContent = error.message;
+          return;
+        }
+
+        dashboard.style.display = "none";
+        authArea.style.display = "block";
+        document.getElementById("wallet-balance").textContent = "₦0.00";
+        msg.textContent = "You have logged out.";
+      });
+
+    const {data:{session},error:sessionError} =
+      await supabase.auth.getSession();
+
+    if(sessionError){
+      msg.textContent = sessionError.message;
+      return;
+    }
+
+    if(session){
+      await showDashboard(session.user);
+    }
+
+  }catch(error){
+    console.error(error);
     msg.textContent = "Connection error: " + error.message;
   }
+
 })();
 </script>
 
