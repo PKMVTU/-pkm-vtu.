@@ -12,30 +12,41 @@ body{font-family:Arial,sans-serif;background:#f2f5fa;color:#102d50}
 header{background:#102d50;color:white;padding:22px 18px}
 .logo{font-size:25px;font-weight:bold}
 header p{margin-top:7px;color:#c9d9ee;font-size:13px}
-.container{padding:18px;max-width:600px;margin:auto}
+.container{padding:18px;max-width:700px;margin:auto}
 .welcome{margin:10px 0 20px}
 .welcome h2{font-size:22px}
 .welcome p{color:#66758a;margin-top:7px}
 .balance{background:#102d50;color:white;padding:22px;border-radius:14px;margin-bottom:25px}
 .balance p{color:#c9d9ee;font-size:14px}
 .balance h1{margin-top:12px;font-size:30px}
-.section-title{margin-bottom:15px;font-size:18px}
+.section-title{margin:20px 0 15px;font-size:18px}
 .services{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:28px}
 .service{background:white;padding:20px 12px;border-radius:12px;text-align:center;border:1px solid #e3e9f1;cursor:pointer}
 .emoji{font-size:30px}
 .service h3{font-size:15px;margin-top:10px}
 .service p{color:#78869a;font-size:12px;margin-top:5px}
-.form-box,#pkm-auth{background:white;padding:20px;border-radius:14px;margin-bottom:25px}
+.form-box,#pkm-auth,.admin-card{background:white;padding:20px;border-radius:14px;margin-bottom:20px}
 .form-box h3,#pkm-auth h2,#pkm-auth h3{margin-bottom:15px}
 label{display:block;font-size:14px;margin:13px 0 7px}
 input,select{width:100%;padding:13px;border:1px solid #d5deea;border-radius:8px;font-size:15px;background:white;margin-bottom:8px}
-button{width:100%;padding:15px;background:#102d50;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+button{width:100%;padding:14px;background:#102d50;color:white;border:none;border-radius:8px;font-size:15px;font-weight:bold;margin-top:12px;cursor:pointer}
 button:disabled{opacity:.6}
 .secondary{background:#64748b}
-#pkm-message{margin-top:15px;overflow-wrap:anywhere;font-size:14px}
-#dashboard{display:none}
+.admin-button{background:#176b45}
+.danger{background:#9b3030}
+#pkm-message,#dashboard-message,#admin-message{margin-top:14px;overflow-wrap:anywhere;font-size:14px}
 #auth-area{max-width:420px;margin:25px auto}
+#dashboard,#admin-dashboard{display:none}
 .auth-note{font-size:13px;color:#64748b;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#f2f5fa;padding:17px;border-radius:10px}
+.stat p{font-size:12px;color:#64748b}
+.stat h2{font-size:21px;margin-top:9px;overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #e5eaf0}
+th{background:#f2f5fa}
+.small-button{width:auto;padding:9px 12px;font-size:13px}
 footer{text-align:center;padding:25px;color:#78869a;font-size:12px}
 </style>
 </head>
@@ -82,6 +93,10 @@ footer{text-align:center;padding:25px;color:#78869a;font-size:12px}
   <div class="balance">
     <p>Wallet Balance</p>
     <h1 id="wallet-balance">₦0.00</h1>
+  </div>
+
+  <div id="admin-entry" style="display:none;margin-bottom:20px">
+    <button class="admin-button" id="open-admin">Open Admin Dashboard</button>
   </div>
 
   <h3 class="section-title">Our Services</h3>
@@ -161,6 +176,76 @@ footer{text-align:center;padding:25px;color:#78869a;font-size:12px}
 
 </section>
 
+<section id="admin-dashboard">
+
+  <div class="welcome">
+    <h2>PKM Admin Dashboard</h2>
+    <p>Platform management</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <p>Total Customers</p>
+      <h2 id="total-customers">0</h2>
+    </div>
+
+    <div class="stat">
+      <p>Total Wallet Balance</p>
+      <h2 id="total-wallets">₦0.00</h2>
+    </div>
+
+    <div class="stat">
+      <p>Total Transactions</p>
+      <h2 id="total-transactions">0</h2>
+    </div>
+
+    <div class="stat">
+      <p>Admin Status</p>
+      <h2>Active</h2>
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <h3>Customers</h3>
+    <p id="customer-message" class="auth-note">Loading customers...</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Wallet</th>
+          </tr>
+        </thead>
+        <tbody id="customers-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <h3>Recent Transactions</h3>
+    <p id="transaction-message" class="auth-note">Loading transactions...</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Phone</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="transactions-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <button id="refresh-admin" class="admin-button">Refresh Admin Data</button>
+  <button id="close-admin" class="secondary">Back to Customer Dashboard</button>
+  <p id="admin-message"></p>
+
+</section>
+
 </div>
 
 <footer>
@@ -171,6 +256,7 @@ footer{text-align:center;padding:25px;color:#78869a;font-size:12px}
 function choose(name){
   document.getElementById("service").value =
     name === "More Services" ? "" : name;
+
   document.querySelector(".form-box").scrollIntoView({
     behavior:"smooth"
   });
@@ -184,8 +270,10 @@ function purchase(){
 
   const msg = document.getElementById("pkm-message");
   const dashboardMessage = document.getElementById("dashboard-message");
+  const adminMessage = document.getElementById("admin-message");
 
   try{
+
     const {createClient} = await import(
       "https://esm.sh/@supabase/supabase-js@2"
     );
@@ -205,16 +293,52 @@ function purchase(){
 
     const authArea = document.getElementById("auth-area");
     const dashboard = document.getElementById("dashboard");
+    const adminDashboard = document.getElementById("admin-dashboard");
+
+    let currentUser = null;
+
+    function money(value){
+      return "₦" + Number(value || 0).toLocaleString("en-NG",{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+      });
+    }
+
+    async function loadWallet(user){
+
+      const {data:wallet,error} = await supabase
+        .from("wallets")
+        .select("balance")
+        .eq("customer_id",user.id)
+        .maybeSingle();
+
+      if(error){
+        dashboardMessage.textContent =
+          "Wallet loading error: " + error.message;
+        return;
+      }
+
+      if(wallet){
+        document.getElementById("wallet-balance").textContent =
+          money(wallet.balance);
+        dashboardMessage.textContent = "";
+      }else{
+        document.getElementById("wallet-balance").textContent = "₦0.00";
+        dashboardMessage.textContent = "Wallet not found.";
+      }
+    }
 
     async function showDashboard(user){
 
+      currentUser = user;
       authArea.style.display = "none";
+      adminDashboard.style.display = "none";
       dashboard.style.display = "block";
 
       const name = user.user_metadata?.full_name || "Customer";
       document.getElementById("customer-name").textContent = name;
 
-      dashboardMessage.textContent = "Loading wallet...";
+      dashboardMessage.textContent = "Loading account...";
 
       const {error:profileError} = await supabase
         .from("customers")
@@ -230,31 +354,163 @@ function purchase(){
         return;
       }
 
-      const {data:wallet,error:walletError} = await supabase
-        .from("wallets")
-        .select("balance")
-        .eq("customer_id",user.id)
+      await loadWallet(user);
+
+      const {data:adminRecord,error:adminError} = await supabase
+        .from("admin_users")
+        .select("id")
+        .eq("id",user.id)
         .maybeSingle();
 
-      if(walletError){
-        dashboardMessage.textContent =
-          "Wallet loading error: " + walletError.message;
+      if(adminError){
+        dashboardMessage.textContent +=
+          " Admin check error: " + adminError.message;
         return;
       }
 
-      if(wallet){
-        document.getElementById("wallet-balance").textContent =
-          "₦" + Number(wallet.balance).toLocaleString("en-NG",{
-            minimumFractionDigits:2,
-            maximumFractionDigits:2
-          });
-
-        dashboardMessage.textContent = "";
+      if(adminRecord){
+        document.getElementById("admin-entry").style.display = "block";
       }else{
-        document.getElementById("wallet-balance").textContent = "₦0.00";
-        dashboardMessage.textContent =
-          "Wallet not found. Please contact support.";
+        document.getElementById("admin-entry").style.display = "none";
       }
+    }
+
+    async function loadAdminDashboard(){
+
+      if(!currentUser){
+        adminMessage.textContent = "Please login first.";
+        return;
+      }
+
+      adminMessage.textContent = "Checking admin access...";
+
+      const {data:adminRecord,error:checkError} = await supabase
+        .from("admin_users")
+        .select("id")
+        .eq("id",currentUser.id)
+        .maybeSingle();
+
+      if(checkError || !adminRecord){
+        adminDashboard.style.display = "none";
+        dashboard.style.display = "block";
+        adminMessage.textContent =
+          "Admin access denied. " + (checkError?.message || "");
+        return;
+      }
+
+      dashboard.style.display = "none";
+      adminDashboard.style.display = "block";
+      adminMessage.textContent = "Loading admin information...";
+
+      const [customersResult,walletsResult,transactionsResult] =
+        await Promise.all([
+
+          supabase
+            .from("customers")
+            .select("id,full_name,phone,created_at")
+            .order("created_at",{ascending:false}),
+
+          supabase
+            .from("wallets")
+            .select("customer_id,balance"),
+
+          supabase
+            .from("transactions")
+            .select("id,customer_id,service,phone,amount,status,created_at")
+            .order("created_at",{ascending:false})
+            .limit(30)
+        ]);
+
+      if(customersResult.error){
+        document.getElementById("customer-message").textContent =
+          "Customers error: " + customersResult.error.message;
+      }
+
+      if(walletsResult.error){
+        document.getElementById("total-wallets").textContent = "Error";
+      }
+
+      if(transactionsResult.error){
+        document.getElementById("transaction-message").textContent =
+          "Transactions error: " + transactionsResult.error.message;
+      }
+
+      const customers = customersResult.data || [];
+      const wallets = walletsResult.data || [];
+      const transactions = transactionsResult.data || [];
+
+      document.getElementById("total-customers").textContent =
+        customersResult.error ? "Error" : customers.length;
+
+      const totalBalance = wallets.reduce(
+        (sum,item)=>sum + Number(item.balance || 0),0
+      );
+
+      document.getElementById("total-wallets").textContent =
+        walletsResult.error ? "Error" : money(totalBalance);
+
+      document.getElementById("total-transactions").textContent =
+        transactionsResult.error ? "Error" : transactions.length;
+
+      const walletMap = new Map();
+      wallets.forEach(item=>{
+        walletMap.set(item.customer_id,Number(item.balance || 0));
+      });
+
+      const customerTable = document.getElementById("customers-table");
+      customerTable.replaceChildren();
+
+      customers.forEach(customer=>{
+
+        const tr = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = customer.full_name || "Customer";
+
+        const phoneCell = document.createElement("td");
+        phoneCell.textContent = customer.phone || "-";
+
+        const walletCell = document.createElement("td");
+        walletCell.textContent = money(walletMap.get(customer.id) || 0);
+
+        tr.append(nameCell,phoneCell,walletCell);
+        customerTable.appendChild(tr);
+      });
+
+      if(!customersResult.error){
+        document.getElementById("customer-message").textContent =
+          customers.length ? "Customer records loaded." : "No customers found.";
+      }
+
+      const transactionTable = document.getElementById("transactions-table");
+      transactionTable.replaceChildren();
+
+      transactions.forEach(item=>{
+
+        const tr = document.createElement("tr");
+
+        const serviceCell = document.createElement("td");
+        serviceCell.textContent = item.service || "-";
+
+        const phoneCell = document.createElement("td");
+        phoneCell.textContent = item.phone || "-";
+
+        const amountCell = document.createElement("td");
+        amountCell.textContent = money(item.amount);
+
+        const statusCell = document.createElement("td");
+        statusCell.textContent = item.status || "-";
+
+        tr.append(serviceCell,phoneCell,amountCell,statusCell);
+        transactionTable.appendChild(tr);
+      });
+
+      if(!transactionsResult.error){
+        document.getElementById("transaction-message").textContent =
+          transactions.length ? "Recent transactions loaded." : "No transactions found.";
+      }
+
+      adminMessage.textContent = "Admin dashboard loaded.";
     }
 
     document.getElementById("pkm-register")
@@ -325,6 +581,18 @@ function purchase(){
         await showDashboard(data.user);
       });
 
+    document.getElementById("open-admin")
+      .addEventListener("click",loadAdminDashboard);
+
+    document.getElementById("refresh-admin")
+      .addEventListener("click",loadAdminDashboard);
+
+    document.getElementById("close-admin")
+      .addEventListener("click",function(){
+        adminDashboard.style.display = "none";
+        dashboard.style.display = "block";
+      });
+
     document.getElementById("pkm-logout")
       .addEventListener("click",async function(){
 
@@ -335,9 +603,14 @@ function purchase(){
           return;
         }
 
+        currentUser = null;
         dashboard.style.display = "none";
+        adminDashboard.style.display = "none";
         authArea.style.display = "block";
+
+        document.getElementById("admin-entry").style.display = "none";
         document.getElementById("wallet-balance").textContent = "₦0.00";
+
         msg.textContent = "You have logged out.";
       });
 
