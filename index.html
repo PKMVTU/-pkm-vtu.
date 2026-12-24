@@ -32,7 +32,7 @@ button:disabled{opacity:.6}
 .secondary{background:#64748b}
 .admin-button{background:#176b45}
 .danger{background:#9b3030}
-#pkm-message,#dashboard-message,#admin-message,#deposit-message{margin-top:14px;overflow-wrap:anywhere;font-size:14px}
+#pkm-message,#dashboard-message,#admin-message,#deposit-message,#rapidbills-message{margin-top:14px;overflow-wrap:anywhere;font-size:14px}
 #auth-area{max-width:420px;margin:25px auto}
 #dashboard,#admin-dashboard{display:none}
 .auth-note{font-size:13px;color:#64748b;margin-top:10px}
@@ -138,6 +138,12 @@ footer{text-align:center;padding:25px;color:#78869a;font-size:12px}
     <div class="stat"><p>Total Wallet Balance</p><h2 id="total-wallets">₦0.00</h2></div>
     <div class="stat"><p>Total Transactions</p><h2 id="total-transactions">0</h2></div>
     <div class="stat"><p>Admin Status</p><h2>Active</h2></div>
+  </div>
+  <div class="admin-card">
+    <h3>RapidBills Account</h3>
+    <p class="auth-note">Check the available balance in your RapidBills reseller account.</p>
+    <button id="check-rapidbills-balance" class="admin-button">Check RapidBills Balance</button>
+    <p id="rapidbills-message">Not checked yet.</p>
   </div>
   <div class="admin-card">
     <h3>Customers</h3>
@@ -314,6 +320,27 @@ function purchase(){
       if(!transactionsResult.error) document.getElementById("transaction-message").textContent=transactions.length?"Recent transactions loaded.":"No transactions found.";
       adminMessage.textContent="Admin dashboard loaded.";
     }
+
+    document.getElementById("check-rapidbills-balance").addEventListener("click",async function(){
+      const button=this;
+      const result=document.getElementById("rapidbills-message");
+      button.disabled=true;
+      result.textContent="Checking RapidBills balance...";
+      try{
+        const {data,error}=await supabase.functions.invoke("rapidbills-balance");
+        if(error) throw error;
+        const balance=data?.data?.main_balance ?? data?.main_balance;
+        if(balance !== undefined && balance !== null){
+          result.textContent="RapidBills Balance: "+money(balance);
+        }else{
+          result.textContent=data?.message || data?.error || "Unexpected response: "+JSON.stringify(data);
+        }
+      }catch(error){
+        result.textContent="RapidBills error: "+(error.message || "Please try again.");
+      }finally{
+        button.disabled=false;
+      }
+    });
 
     document.getElementById("deposit-button").addEventListener("click",async function(){
       const button=this;
