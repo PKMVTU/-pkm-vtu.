@@ -146,6 +146,13 @@ footer{text-align:center;padding:25px;color:#78869a;font-size:12px}
     <p id="rapidbills-message">Not checked yet.</p>
   </div>
   <div class="admin-card">
+    <h3>RapidBills Catalog &amp; Pricing</h3>
+    <p class="auth-note">Load available services, networks, data bundles and reseller prices.</p>
+    <button id="check-rapidbills-catalog" class="admin-button">Load Catalog &amp; Pricing</button>
+    <p id="rapidbills-catalog-message" class="auth-note">Not loaded yet.</p>
+    <pre id="rapidbills-catalog-result" style="display:none;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;background:#f2f5fa;padding:12px;border-radius:8px;font-size:12px;margin-top:12px"></pre>
+  </div>
+  <div class="admin-card">
     <h3>Customers</h3>
     <p id="customer-message" class="auth-note">Loading customers...</p>
     <div class="table-wrap"><table>
@@ -320,6 +327,28 @@ function purchase(){
       if(!transactionsResult.error) document.getElementById("transaction-message").textContent=transactions.length?"Recent transactions loaded.":"No transactions found.";
       adminMessage.textContent="Admin dashboard loaded.";
     }
+
+    document.getElementById("check-rapidbills-catalog").addEventListener("click",async function(){
+      const button=this;
+      const message=document.getElementById("rapidbills-catalog-message");
+      const output=document.getElementById("rapidbills-catalog-result");
+      button.disabled=true;
+      message.textContent="Loading RapidBills catalog and pricing...";
+      output.style.display="none";
+      output.textContent="";
+      try{
+        const {data,error}=await supabase.functions.invoke("rapidbills-catalog");
+        if(error) throw error;
+        if(data?.error) throw new Error(data.error + (data.details ? ": "+data.details : ""));
+        message.textContent="Catalog and pricing response received. Review the data below.";
+        output.textContent=JSON.stringify(data,null,2);
+        output.style.display="block";
+      }catch(error){
+        message.textContent="RapidBills catalog error: "+(error.message || "Please try again.");
+      }finally{
+        button.disabled=false;
+      }
+    });
 
     document.getElementById("check-rapidbills-balance").addEventListener("click",async function(){
       const button=this;
