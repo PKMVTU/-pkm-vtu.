@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PKM VTU</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f2f5fa;color:#102d50}
@@ -34,7 +32,7 @@ button:disabled{opacity:.6}
 .secondary{background:#64748b}
 .admin-button{background:#176b45}
 .danger{background:#9b3030}
-#pkm-message,#dashboard-message,#admin-message{margin-top:14px;overflow-wrap:anywhere;font-size:14px}
+#pkm-message,#dashboard-message,#admin-message,#deposit-message{margin-top:14px;overflow-wrap:anywhere;font-size:14px}
 #auth-area{max-width:420px;margin:25px auto}
 #dashboard,#admin-dashboard{display:none}
 .auth-note{font-size:13px;color:#64748b;margin-top:10px}
@@ -50,50 +48,44 @@ th{background:#f2f5fa}
 footer{text-align:center;padding:25px;color:#78869a;font-size:12px}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">PKM-VTU</div>
-  <p>Fast, Reliable & Affordable Digital Services</p>
+  <p>Fast, Reliable &amp; Affordable Digital Services</p>
 </header>
 
 <div class="container">
-
 <section id="auth-area">
   <div class="form-box">
     <h2>PKM VTU Account</h2>
-
     <h3>Customer Registration</h3>
     <input id="pkm-name" placeholder="Full Name">
     <input id="pkm-phone" placeholder="Phone Number" type="tel">
     <input id="pkm-email" placeholder="Email Address" type="email">
     <input id="pkm-password" placeholder="Password (minimum 8 characters)" type="password">
     <button id="pkm-register">Create Account</button>
-
     <hr style="margin:22px 0">
-
     <h3>Customer Login</h3>
     <input id="login-email" placeholder="Email Address" type="email">
     <input id="login-password" placeholder="Password" type="password">
     <button id="pkm-login">Login</button>
-
     <p id="pkm-message"></p>
     <p class="auth-note">Registration may require email confirmation before login.</p>
   </div>
 </section>
 
 <section id="dashboard">
-
   <div class="welcome">
     <h2>Welcome, <span id="customer-name">Customer</span></h2>
     <p>Your trusted platform for digital services.</p>
+  </div>
+
   <div class="form-box">
-  <h3>Fund Wallet</h3>
-  <label>Deposit Amount (₦)</label>
-  <input type="number" id="deposit-amount" min="100" placeholder="Minimum ₦100">
-  <button id="deposit-button">Deposit with Paystack</button>
-  <p id="deposit-message"></p>
+    <h3>Fund Wallet</h3>
+    <label for="deposit-amount">Deposit Amount (₦)</label>
+    <input type="number" id="deposit-amount" min="100" max="1000000" placeholder="Minimum ₦100">
+    <button id="deposit-button">Deposit with Paystack</button>
+    <p id="deposit-message"></p>
   </div>
 
   <div class="balance">
@@ -106,539 +98,293 @@ footer{text-align:center;padding:25px;color:#78869a;font-size:12px}
   </div>
 
   <h3 class="section-title">Our Services</h3>
-
   <div class="services">
-    <div class="service" onclick="choose('Airtime')">
-      <div class="emoji">📱</div>
-      <h3>Airtime</h3>
-      <p>Buy airtime</p>
-    </div>
-
-    <div class="service" onclick="choose('Data')">
-      <div class="emoji">🌐</div>
-      <h3>Data</h3>
-      <p>Buy data bundles</p>
-    </div>
-
-    <div class="service" onclick="choose('Electricity')">
-      <div class="emoji">💡</div>
-      <h3>Electricity</h3>
-      <p>Pay electricity bills</p>
-    </div>
-
-    <div class="service" onclick="choose('Cable TV')">
-      <div class="emoji">📺</div>
-      <h3>Cable TV</h3>
-      <p>Renew subscriptions</p>
-    </div>
-
-    <div class="service" onclick="choose('Exam Pins')">
-      <div class="emoji">🎓</div>
-      <h3>Exam Pins</h3>
-      <p>Buy exam pins</p>
-    </div>
-
-    <div class="service" onclick="choose('More Services')">
-      <div class="emoji">⚡</div>
-      <h3>More Services</h3>
-      <p>Explore services</p>
-    </div>
+    <div class="service" onclick="choose('Airtime')"><div class="emoji">📱</div><h3>Airtime</h3><p>Buy airtime</p></div>
+    <div class="service" onclick="choose('Data')"><div class="emoji">🌐</div><h3>Data</h3><p>Buy data bundles</p></div>
+    <div class="service" onclick="choose('Electricity')"><div class="emoji">💡</div><h3>Electricity</h3><p>Pay electricity bills</p></div>
+    <div class="service" onclick="choose('Cable TV')"><div class="emoji">📺</div><h3>Cable TV</h3><p>Renew subscriptions</p></div>
+    <div class="service" onclick="choose('Exam Pins')"><div class="emoji">🎓</div><h3>Exam Pins</h3><p>Buy exam pins</p></div>
+    <div class="service" onclick="choose('More Services')"><div class="emoji">⚡</div><h3>More Services</h3><p>Explore services</p></div>
   </div>
 
-  <div class="form-box">
+  <div class="form-box" id="quick-purchase-box">
     <h3>Quick Purchase</h3>
-
-    <label>Select Service</label>
+    <label for="service">Select Service</label>
     <select id="service">
       <option value="">Choose a service</option>
-      <option>Airtime</option>
-      <option>Data</option>
-      <option>Electricity</option>
-      <option>Cable TV</option>
-      <option>Exam Pins</option>
+      <option>Airtime</option><option>Data</option><option>Electricity</option><option>Cable TV</option><option>Exam Pins</option>
     </select>
-
-    <label>Network Provider</label>
+    <label for="network">Network Provider</label>
     <select id="network">
       <option value="">Choose network</option>
-      <option>MTN</option>
-      <option>Airtel</option>
-      <option>Glo</option>
-      <option>9mobile</option>
+      <option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>
     </select>
-
-    <label>Phone Number</label>
+    <label for="purchase-phone">Phone Number</label>
     <input type="tel" id="purchase-phone" placeholder="Enter phone number">
-
-    <label>Amount (₦)</label>
+    <label for="amount">Amount (₦)</label>
     <input type="number" id="amount" placeholder="Enter amount">
-
     <button onclick="purchase()">Continue</button>
     <p class="auth-note">Purchases are not connected to a VTU provider yet.</p>
   </div>
 
   <button id="pkm-logout" class="secondary">Logout</button>
   <p id="dashboard-message"></p>
-
 </section>
 
 <section id="admin-dashboard">
-
-  <div class="welcome">
-    <h2>PKM Admin Dashboard</h2>
-    <p>Platform management</p>
-  </div>
-
+  <div class="welcome"><h2>PKM Admin Dashboard</h2><p>Platform management</p></div>
   <div class="stats">
-    <div class="stat">
-      <p>Total Customers</p>
-      <h2 id="total-customers">0</h2>
-    </div>
-
-    <div class="stat">
-      <p>Total Wallet Balance</p>
-      <h2 id="total-wallets">₦0.00</h2>
-    </div>
-
-    <div class="stat">
-      <p>Total Transactions</p>
-      <h2 id="total-transactions">0</h2>
-    </div>
-
-    <div class="stat">
-      <p>Admin Status</p>
-      <h2>Active</h2>
-    </div>
+    <div class="stat"><p>Total Customers</p><h2 id="total-customers">0</h2></div>
+    <div class="stat"><p>Total Wallet Balance</p><h2 id="total-wallets">₦0.00</h2></div>
+    <div class="stat"><p>Total Transactions</p><h2 id="total-transactions">0</h2></div>
+    <div class="stat"><p>Admin Status</p><h2>Active</h2></div>
   </div>
-
   <div class="admin-card">
     <h3>Customers</h3>
     <p id="customer-message" class="auth-note">Loading customers...</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Phone</th>
-            <th>Wallet</th>
-          </tr>
-        </thead>
-        <tbody id="customers-table"></tbody>
-      </table>
-    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Name</th><th>Phone</th><th>Wallet</th></tr></thead>
+      <tbody id="customers-table"></tbody>
+    </table></div>
   </div>
-
   <div class="admin-card">
     <h3>Recent Transactions</h3>
     <p id="transaction-message" class="auth-note">Loading transactions...</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Service</th>
-            <th>Phone</th>
-            <th>Amount</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="transactions-table"></tbody>
-      </table>
-    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Service</th><th>Phone</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody id="transactions-table"></tbody>
+    </table></div>
   </div>
-
   <button id="refresh-admin" class="admin-button">Refresh Admin Data</button>
   <button id="close-admin" class="secondary">Back to Customer Dashboard</button>
   <p id="admin-message"></p>
-
 </section>
-
 </div>
 
-<footer>
-  © 2026 PKM-VTU. All Rights Reserved.
-</footer>
+<footer>© 2026 PKM-VTU. All Rights Reserved.</footer>
 
 <script>
 function choose(name){
   document.getElementById("service").value =
     name === "More Services" ? "" : name;
-
-  document.querySelector(".#dashboard .form-box.").scrollIntoView({
-    behavior:"smooth"
-  });
+  document.getElementById("quick-purchase-box").scrollIntoView({behavior:"smooth"});
 }
-
 function purchase(){
   alert("Payment and VTU services are not connected yet.");
 }
 
 (async function(){
-
   const msg = document.getElementById("pkm-message");
   const dashboardMessage = document.getElementById("dashboard-message");
   const adminMessage = document.getElementById("admin-message");
+  const depositMessage = document.getElementById("deposit-message");
 
   try{
-
-    const {createClient} = await import(
-      "https://esm.sh/@supabase/supabase-js@2"
-    );
-
-    const SUPABASE_URL =
-      "https://ohaukotbxhlaiwpdxjwn.supabase.co";
-
-    const SUPABASE_KEY =
-      "sb_publishable_tEQcdVwmt-hEAoxWKhkXZQ_zBVsqdMu";
-
-    const supabase = createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
+    const {createClient} = await import("https://esm.sh/@supabase/supabase-js@2");
+    const SUPABASE_URL = "https://ohaukotbxhlaiwpdxjwn.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_tEQcdVwmt-hEAoxWKhkXZQ_zBVsqdMu";
+    const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
     window.pkmSupabase = supabase;
 
     const authArea = document.getElementById("auth-area");
     const dashboard = document.getElementById("dashboard");
     const adminDashboard = document.getElementById("admin-dashboard");
-
     let currentUser = null;
 
     function money(value){
       return "₦" + Number(value || 0).toLocaleString("en-NG",{
-        minimumFractionDigits:2,
-        maximumFractionDigits:2
+        minimumFractionDigits:2,maximumFractionDigits:2
       });
     }
 
     async function loadWallet(user){
-
-      const {data:wallet,error} = await supabase
-        .from("wallets")
-        .select("balance")
-        .eq("customer_id",user.id)
-        .maybeSingle();
-
+      const {data:wallet,error} = await supabase.from("wallets")
+        .select("balance").eq("customer_id",user.id).maybeSingle();
       if(error){
-        dashboardMessage.textContent =
-          "Wallet loading error: " + error.message;
+        dashboardMessage.textContent = "Wallet loading error: " + error.message;
         return;
       }
+      document.getElementById("wallet-balance").textContent =
+        wallet ? money(wallet.balance) : "₦0.00";
+      if(!wallet) dashboardMessage.textContent = "Wallet not found.";
+      else dashboardMessage.textContent = "";
+    }
 
-      if(wallet){
-        document.getElementById("wallet-balance").textContent =
-          money(wallet.balance);
-        dashboardMessage.textContent = "";
+    async function verifyPaystackReturn(){
+      const params = new URLSearchParams(window.location.search);
+      const reference = params.get("reference") || params.get("trxref");
+      if(!reference) return;
+
+      depositMessage.textContent = "Verifying your payment. Please wait...";
+      const {data,error} = await supabase.functions.invoke("bright-processor",{
+        body:{action:"verify",reference}
+      });
+      if(error){
+        depositMessage.textContent = "Payment verification error: " + error.message +
+          ". Please contact support with reference: " + reference;
+        return;
+      }
+      if(data && data.success){
+        depositMessage.textContent = "Payment successful. Your wallet has been updated.";
+        await loadWallet(currentUser);
+        window.history.replaceState({},document.title,window.location.pathname);
       }else{
-        document.getElementById("wallet-balance").textContent = "₦0.00";
-        dashboardMessage.textContent = "Wallet not found.";
+        depositMessage.textContent =
+          (data && data.message) || "Payment is not confirmed. Do not pay again until you check the reference.";
       }
     }
 
     async function showDashboard(user){
-
       currentUser = user;
       authArea.style.display = "none";
       adminDashboard.style.display = "none";
       dashboard.style.display = "block";
-
       const name = user.user_metadata?.full_name || "Customer";
       document.getElementById("customer-name").textContent = name;
-
       dashboardMessage.textContent = "Loading account...";
 
-      const {error:profileError} = await supabase
-        .from("customers")
-        .upsert({
-          id:user.id,
-          full_name:name,
-          phone:user.user_metadata?.phone || ""
-        },{onConflict:"id"});
-
+      const {error:profileError} = await supabase.from("customers").upsert({
+        id:user.id,full_name:name,phone:user.user_metadata?.phone || ""
+      },{onConflict:"id"});
       if(profileError){
-        dashboardMessage.textContent =
-          "Customer details error: " + profileError.message;
+        dashboardMessage.textContent = "Customer details error: " + profileError.message;
         return;
       }
-
       await loadWallet(user);
 
-      const {data:adminRecord,error:adminError} = await supabase
-        .from("admin_users")
-        .select("id")
-        .eq("id",user.id)
-        .maybeSingle();
-
+      const {data:adminRecord,error:adminError} = await supabase.from("admin_users")
+        .select("id").eq("id",user.id).maybeSingle();
       if(adminError){
-        dashboardMessage.textContent +=
-          " Admin check error: " + adminError.message;
+        dashboardMessage.textContent += " Admin check error: " + adminError.message;
         return;
       }
+      document.getElementById("admin-entry").style.display =
+        adminRecord ? "block" : "none";
 
-      if(adminRecord){
-        document.getElementById("admin-entry").style.display = "block";
-      }else{
-        document.getElementById("admin-entry").style.display = "none";
-      }
+      await verifyPaystackReturn();
     }
 
     async function loadAdminDashboard(){
-
-      if(!currentUser){
-        adminMessage.textContent = "Please login first.";
-        return;
-      }
-
-      adminMessage.textContent = "Checking admin access...";
-
-      const {data:adminRecord,error:checkError} = await supabase
-        .from("admin_users")
-        .select("id")
-        .eq("id",currentUser.id)
-        .maybeSingle();
-
+      if(!currentUser){adminMessage.textContent="Please login first.";return;}
+      adminMessage.textContent="Checking admin access...";
+      const {data:adminRecord,error:checkError} = await supabase.from("admin_users")
+        .select("id").eq("id",currentUser.id).maybeSingle();
       if(checkError || !adminRecord){
-        adminDashboard.style.display = "none";
-        dashboard.style.display = "block";
-        adminMessage.textContent =
-          "Admin access denied. " + (checkError?.message || "");
+        adminDashboard.style.display="none";dashboard.style.display="block";
+        adminMessage.textContent="Admin access denied. " + (checkError?.message || "");
         return;
       }
-
-      dashboard.style.display = "none";
-      adminDashboard.style.display = "block";
-      adminMessage.textContent = "Loading admin information...";
-
-      const [customersResult,walletsResult,transactionsResult] =
-        await Promise.all([
-
-          supabase
-            .from("customers")
-            .select("id,full_name,phone,created_at")
-            .order("created_at",{ascending:false}),
-
-          supabase
-            .from("wallets")
-            .select("customer_id,balance"),
-
-          supabase
-            .from("transactions")
-            .select("id,customer_id,service,phone,amount,status,created_at")
-            .order("created_at",{ascending:false})
-            .limit(30)
-        ]);
-
-      if(customersResult.error){
-        document.getElementById("customer-message").textContent =
-          "Customers error: " + customersResult.error.message;
-      }
-
-      if(walletsResult.error){
-        document.getElementById("total-wallets").textContent = "Error";
-      }
-
-      if(transactionsResult.error){
-        document.getElementById("transaction-message").textContent =
-          "Transactions error: " + transactionsResult.error.message;
-      }
-
-      const customers = customersResult.data || [];
-      const wallets = walletsResult.data || [];
-      const transactions = transactionsResult.data || [];
-
-      document.getElementById("total-customers").textContent =
-        customersResult.error ? "Error" : customers.length;
-
-      const totalBalance = wallets.reduce(
-        (sum,item)=>sum + Number(item.balance || 0),0
-      );
-
-      document.getElementById("total-wallets").textContent =
-        walletsResult.error ? "Error" : money(totalBalance);
-
-      document.getElementById("total-transactions").textContent =
-        transactionsResult.error ? "Error" : transactions.length;
-
-      const walletMap = new Map();
-      wallets.forEach(item=>{
-        walletMap.set(item.customer_id,Number(item.balance || 0));
-      });
-
-      const customerTable = document.getElementById("customers-table");
+      dashboard.style.display="none";adminDashboard.style.display="block";
+      adminMessage.textContent="Loading admin information...";
+      const [customersResult,walletsResult,transactionsResult] = await Promise.all([
+        supabase.from("customers").select("id,full_name,phone,created_at").order("created_at",{ascending:false}),
+        supabase.from("wallets").select("customer_id,balance"),
+        supabase.from("transactions").select("id,customer_id,service,phone,amount,status,created_at").order("created_at",{ascending:false}).limit(30)
+      ]);
+      if(customersResult.error) document.getElementById("customer-message").textContent="Customers error: "+customersResult.error.message;
+      if(walletsResult.error) document.getElementById("total-wallets").textContent="Error";
+      if(transactionsResult.error) document.getElementById("transaction-message").textContent="Transactions error: "+transactionsResult.error.message;
+      const customers=customersResult.data||[],wallets=walletsResult.data||[],transactions=transactionsResult.data||[];
+      document.getElementById("total-customers").textContent=customersResult.error?"Error":customers.length;
+      const totalBalance=wallets.reduce((sum,item)=>sum+Number(item.balance||0),0);
+      document.getElementById("total-wallets").textContent=walletsResult.error?"Error":money(totalBalance);
+      document.getElementById("total-transactions").textContent=transactionsResult.error?"Error":transactions.length;
+      const walletMap=new Map();
+      wallets.forEach(item=>walletMap.set(item.customer_id,Number(item.balance||0)));
+      const customerTable=document.getElementById("customers-table");
       customerTable.replaceChildren();
-
       customers.forEach(customer=>{
-
-        const tr = document.createElement("tr");
-
-        const nameCell = document.createElement("td");
-        nameCell.textContent = customer.full_name || "Customer";
-
-        const phoneCell = document.createElement("td");
-        phoneCell.textContent = customer.phone || "-";
-
-        const walletCell = document.createElement("td");
-        walletCell.textContent = money(walletMap.get(customer.id) || 0);
-
-        tr.append(nameCell,phoneCell,walletCell);
-        customerTable.appendChild(tr);
+        const tr=document.createElement("tr");
+        const nameCell=document.createElement("td");nameCell.textContent=customer.full_name||"Customer";
+        const phoneCell=document.createElement("td");phoneCell.textContent=customer.phone||"-";
+        const walletCell=document.createElement("td");walletCell.textContent=money(walletMap.get(customer.id)||0);
+        tr.append(nameCell,phoneCell,walletCell);customerTable.appendChild(tr);
       });
-
-      if(!customersResult.error){
-        document.getElementById("customer-message").textContent =
-          customers.length ? "Customer records loaded." : "No customers found.";
-      }
-
-      const transactionTable = document.getElementById("transactions-table");
+      if(!customersResult.error) document.getElementById("customer-message").textContent=customers.length?"Customer records loaded.":"No customers found.";
+      const transactionTable=document.getElementById("transactions-table");
       transactionTable.replaceChildren();
-
       transactions.forEach(item=>{
-
-        const tr = document.createElement("tr");
-
-        const serviceCell = document.createElement("td");
-        serviceCell.textContent = item.service || "-";
-
-        const phoneCell = document.createElement("td");
-        phoneCell.textContent = item.phone || "-";
-
-        const amountCell = document.createElement("td");
-        amountCell.textContent = money(item.amount);
-
-        const statusCell = document.createElement("td");
-        statusCell.textContent = item.status || "-";
-
-        tr.append(serviceCell,phoneCell,amountCell,statusCell);
-        transactionTable.appendChild(tr);
+        const tr=document.createElement("tr");
+        const serviceCell=document.createElement("td");serviceCell.textContent=item.service||"-";
+        const phoneCell=document.createElement("td");phoneCell.textContent=item.phone||"-";
+        const amountCell=document.createElement("td");amountCell.textContent=money(item.amount);
+        const statusCell=document.createElement("td");statusCell.textContent=item.status||"-";
+        tr.append(serviceCell,phoneCell,amountCell,statusCell);transactionTable.appendChild(tr);
       });
+      if(!transactionsResult.error) document.getElementById("transaction-message").textContent=transactions.length?"Recent transactions loaded.":"No transactions found.";
+      adminMessage.textContent="Admin dashboard loaded.";
+    }
 
-      if(!transactionsResult.error){
-        document.getElementById("transaction-message").textContent =
-          transactions.length ? "Recent transactions loaded." : "No transactions found.";
+    document.getElementById("deposit-button").addEventListener("click",async function(){
+      const button=this;
+      const amount=Number(document.getElementById("deposit-amount").value);
+      if(!currentUser){depositMessage.textContent="Please login first.";return;}
+      if(!Number.isInteger(amount)||amount<100||amount>1000000){
+        depositMessage.textContent="Enter an amount from ₦100 to ₦1,000,000.";
+        return;
       }
-
-      adminMessage.textContent = "Admin dashboard loaded.";
-    }
-
-    document.getElementById("pkm-register")
-      .addEventListener("click",async function(){
-
-        const name = document.getElementById("pkm-name").value.trim();
-        const phone = document.getElementById("pkm-phone").value.trim();
-        const email = document.getElementById("pkm-email").value.trim();
-        const password = document.getElementById("pkm-password").value;
-
-        if(!name || !phone || !email || !password){
-          msg.textContent = "Please fill all fields.";
-          return;
-        }
-
-        if(!/^\d{11}$/.test(phone)){
-          msg.textContent = "Enter a valid 11-digit phone number.";
-          return;
-        }
-
-        if(password.length < 8){
-          msg.textContent = "Password must be at least 8 characters.";
-          return;
-        }
-
-        msg.textContent = "Creating account...";
-
-        const {error} = await supabase.auth.signUp({
-          email,
-          password,
-          options:{
-            data:{
-              full_name:name,
-              phone:phone
-            }
-          }
+      button.disabled=true;depositMessage.textContent="Connecting to Paystack...";
+      try{
+        const callbackUrl="https://pkmvtu.github.io/-pkm-vtu./";
+        const {data,error}=await supabase.functions.invoke("bright-processor",{
+          body:{action:"initialize",amount,callback_url:callbackUrl}
         });
+        if(error) throw error;
+        if(!data || !data.authorization_url) throw new Error(data?.message||"Paystack did not return a payment link.");
+        window.location.href=data.authorization_url;
+      }catch(error){
+        depositMessage.textContent="Could not start payment: "+(error.message||"Please try again.");
+        button.disabled=false;
+      }
+    });
 
-        msg.textContent = error
-          ? error.message
-          : "Registration successful. Check your email to confirm, then login.";
-      });
+    document.getElementById("pkm-register").addEventListener("click",async function(){
+      const name=document.getElementById("pkm-name").value.trim();
+      const phone=document.getElementById("pkm-phone").value.trim();
+      const email=document.getElementById("pkm-email").value.trim();
+      const password=document.getElementById("pkm-password").value;
+      if(!name||!phone||!email||!password){msg.textContent="Please fill all fields.";return;}
+      if(!/^\d{11}$/.test(phone)){msg.textContent="Enter a valid 11-digit phone number.";return;}
+      if(password.length<8){msg.textContent="Password must be at least 8 characters.";return;}
+      msg.textContent="Creating account...";
+      const {error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name,phone:phone}}});
+      msg.textContent=error?error.message:"Registration successful. Check your email to confirm, then login.";
+    });
 
-    document.getElementById("pkm-login")
-      .addEventListener("click",async function(){
+    document.getElementById("pkm-login").addEventListener("click",async function(){
+      const email=document.getElementById("login-email").value.trim();
+      const password=document.getElementById("login-password").value;
+      if(!email||!password){msg.textContent="Enter your email and password.";return;}
+      msg.textContent="Logging in...";
+      const {data,error}=await supabase.auth.signInWithPassword({email,password});
+      if(error){msg.textContent=error.message;return;}
+      msg.textContent="Login successful.";await showDashboard(data.user);
+    });
 
-        const email = document.getElementById("login-email").value.trim();
-        const password = document.getElementById("login-password").value;
+    document.getElementById("open-admin").addEventListener("click",loadAdminDashboard);
+    document.getElementById("refresh-admin").addEventListener("click",loadAdminDashboard);
+    document.getElementById("close-admin").addEventListener("click",function(){
+      adminDashboard.style.display="none";dashboard.style.display="block";
+    });
 
-        if(!email || !password){
-          msg.textContent = "Enter your email and password.";
-          return;
-        }
+    document.getElementById("pkm-logout").addEventListener("click",async function(){
+      const {error}=await supabase.auth.signOut();
+      if(error){dashboardMessage.textContent=error.message;return;}
+      currentUser=null;dashboard.style.display="none";adminDashboard.style.display="none";
+      authArea.style.display="block";
+      document.getElementById("admin-entry").style.display="none";
+      document.getElementById("wallet-balance").textContent="₦0.00";
+      msg.textContent="You have logged out.";
+    });
 
-        msg.textContent = "Logging in...";
-
-        const {data,error} = await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
-
-        if(error){
-          msg.textContent = error.message;
-          return;
-        }
-
-        msg.textContent = "Login successful.";
-        await showDashboard(data.user);
-      });
-
-    document.getElementById("open-admin")
-      .addEventListener("click",loadAdminDashboard);
-
-    document.getElementById("refresh-admin")
-      .addEventListener("click",loadAdminDashboard);
-
-    document.getElementById("close-admin")
-      .addEventListener("click",function(){
-        adminDashboard.style.display = "none";
-        dashboard.style.display = "block";
-      });
-
-    document.getElementById("pkm-logout")
-      .addEventListener("click",async function(){
-
-        const {error} = await supabase.auth.signOut();
-
-        if(error){
-          dashboardMessage.textContent = error.message;
-          return;
-        }
-
-        currentUser = null;
-        dashboard.style.display = "none";
-        adminDashboard.style.display = "none";
-        authArea.style.display = "block";
-
-        document.getElementById("admin-entry").style.display = "none";
-        document.getElementById("wallet-balance").textContent = "₦0.00";
-
-        msg.textContent = "You have logged out.";
-      });
-
-    const {data:{session},error:sessionError} =
-      await supabase.auth.getSession();
-
-    if(sessionError){
-      msg.textContent = sessionError.message;
-      return;
-    }
-
-    if(session){
-      await showDashboard(session.user);
-    }
-
+    const {data:{session},error:sessionError}=await supabase.auth.getSession();
+    if(sessionError){msg.textContent=sessionError.message;return;}
+    if(session) await showDashboard(session.user);
   }catch(error){
     console.error(error);
-    msg.textContent = "Connection error: " + error.message;
+    msg.textContent="Connection error: "+error.message;
   }
-
 })();
 </script>
-
 </body>
 </html>
